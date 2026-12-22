@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{t('Dashboard')}}</h1><div class=scroll><table><tr><th>Hotel<th>{{t('Available')}}<th>{{t('Occupied')}}<th>Reserved<th>Cleaning{% for s in stats %}<tr><td>{{s.name}}<td>{{s.available}}<td>{{s.occupied}}<td>{{s.reserved}}<td>{{s.cleaning}}{% endfor %}</table></div>
+<h2>Active bookings</h2>{% for b in rows %}<div><a href=/booking/{{b.id}}>#{{b.id}} {{b.name}}</a>, {{b.cin}}, {{b.status}}</div>{% endfor %}
+<h2>Rooms to clean</h2>{% for d in dirty %}<form method=post><input type=hidden name=csrf value="{{csrf()}}">{{d.name}}, room {{d.room}}<input type=hidden name=hid value={{d.hid}}><input type=hidden name=room value={{d.room}}> <button>Mark cleaned</button></form>{% else %}<p>All rooms are clean.</p>{% endfor %}
+{% endblock %}

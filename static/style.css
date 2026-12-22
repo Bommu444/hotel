@@ -1,0 +1,13 @@
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17242d;--brand:#0f4c5c;--gold:#d99a1e}
+[data-theme=dark]{--bg:#0f171d;--card:#1b2830;--ink:#e8eef2;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+nav{background:var(--brand);padding:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}nav a{color:#fff}
+main{max-width:980px;margin:auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:12px}
+.pic{width:100%;height:150px;object-fit:cover;border-radius:6px}.stars{color:var(--gold)}
+input,select,button{font:inherit;padding:8px;margin:4px 0;max-width:100%;box-sizing:border-box}
+.fields{display:grid;gap:6px;max-width:420px}
+button{background:var(--brand);color:#fff;border:0;border-radius:6px;cursor:pointer}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8886;padding:8px;text-align:left}.scroll{overflow-x:auto}
+@media print{nav,form{display:none}}

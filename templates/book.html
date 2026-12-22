@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{h.name}}, {{h.city}}</h1><form method=post class="card fields"><input type=hidden name=csrf value="{{csrf()}}"><label>{{t('Name')}} <input name=name value="{{me.name}}" required></label><label>{{t('Age')}} <input type=number name=age min=18 max=120 required></label>
+<label>{{t('Gender')}} <select name=gender><option>Female<option>Male<option>Other</select></label><label>{{t('Persons')}} <input type=number name=persons min=1 max=4 value=1 required></label>
+<label>{{t('Check-in')}} <input type=date name=cin min="{{today}}" value="{{a.cin}}" required></label><label>{{t('Check-out')}} <input type=date name=cout min="{{today}}" value="{{a.cout}}" required></label><button>{{t('Book')}}</button></form>
+{% endblock %}

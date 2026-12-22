@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block b %}
+<form><input name=city placeholder="City" value="{{a.city}}"> <select name=stars><option value="">3 and 5 star{% for s in (3,5) %}<option value={{s}} {{'selected' if a.stars==s|string}}>{{s}} star{% endfor %}</select>
+{{t('Check-in')}} <input type=date name=cin min="{{today}}" value="{{cin}}"> {{t('Check-out')}} <input type=date name=cout min="{{today}}" value="{{cout}}"> <button>{{t('Search')}}</button></form>
+<div class=grid>{% for h in hotels %}<div class=card>{% if h.photo %}<img class=pic src="/static/photos/{{h.id}}.jpg" alt="{{h.name}}">{% else %}
+<svg class=pic viewBox="0 0 260 150" preserveAspectRatio="xMidYMax slice" role=img aria-label="Illustration of {{h.name}}"><rect width=260 height=150 fill="hsl({{h.id*47}},60%,72%)"/><circle cx=215 cy=35 r=18 fill="#fff4c2"/><path d="M50 150V55h40V30h80v25h40v95z" fill="hsl({{h.id*47}},35%,32%)"/><path d="M65 75h130M65 100h130M105 50h50" stroke="#ffe08a" stroke-width=10 stroke-dasharray="14 12"/><path d="M118 150v-28h24v28" fill="#ffe08a"/></svg>{% endif %}
+<h3>{{h.name}}</h3><div class=stars>{{'★'*h.stars}}</div>{{h.city}}, ₹{{h.price}} per night<p>{{t('Available')}}: {{h.free}} / {{h.rooms}}</p>
+{% if h.free %}<a href="/book/{{h.id}}?cin={{cin}}&cout={{cout}}">{{t('Book')}}</a>{% endif %}</div>{% else %}<p>No hotels match. Try another city.</p>{% endfor %}</div>
+{% endblock %}

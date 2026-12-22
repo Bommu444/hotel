@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{t('Settings')}}</h1><form method=post class=fields><input type=hidden name=csrf value="{{csrf()}}"><label>Theme <select name=theme><option value=light>White<option value=dark {{'selected' if theme=='dark'}}>Dark</select></label>
+<label>Language <select name=lang><option value=en>English<option value=hi {{'selected' if lang=='hi'}}>हिन्दी<option value=te {{'selected' if lang=='te'}}>తెలుగు</select></label><button>Save settings</button></form>
+{% endblock %}

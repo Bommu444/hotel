@@ -1,0 +1,5 @@
+<!doctype html><html lang="{{lang}}" data-theme="{{theme}}"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hotel Management</title>
+<link rel=stylesheet href="{{url_for('static',filename='style.css')}}">
+<nav><a href=/>{{t('Hotels')}}</a>{% if me %}<a href=/mine>{{t('My bookings')}}</a>{% if me.role=='admin' %}<a href=/dashboard>{{t('Dashboard')}}</a>{% endif %}{% endif %}<a href=/settings>{{t('Settings')}}</a>
+{% if me %}<form method=post action=/logout><input type=hidden name=csrf value="{{csrf()}}"><button>{{t('Log out')}}</button></form>{% else %}<a href=/login>{{t('Log in')}}</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p role=alert><b>{{m}}</b></p>{% endfor %}{% block b %}{% endblock %}</main></html>

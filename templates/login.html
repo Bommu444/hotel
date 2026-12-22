@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block b %}
+<div class=grid><form method=post class="card fields"><input type=hidden name=csrf value="{{csrf()}}"><h2>{{t('Log in')}}</h2><input type=email name=email placeholder="Email" required><input type=password name=password placeholder=Password required><button>Log in</button></form>
+<form method=post class="card fields"><input type=hidden name=csrf value="{{csrf()}}"><h2>Guest registration</h2><input name=name placeholder="Full name" required><input type=email name=email placeholder=Email required><input type=tel name=phone placeholder="Mobile, 10 digits" required><input type=password name=password placeholder="Password (8+)" required><button name=do value=register>Register</button></form></div>
+{% endblock %}

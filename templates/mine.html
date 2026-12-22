@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block b %}
+<h1>{{t('My bookings')}}</h1>{% for b in rows %}<div class=card><a href=/booking/{{b.id}}>{{b.hotel}}</a>, {{b.cin}} to {{b.cout}}, {{b.status}}</div>{% else %}<p>No bookings yet. Pick a hotel to start.</p>{% endfor %}
+<h2>Transaction history</h2>{% for x in txs %}<div>{{x.at}} UTC: <a href=/booking/{{x.bid}}>booking {{x.bid}}</a>, ₹{{x.amount}}, {{x.method}}, {{x.status}}</div>{% else %}<p>No payments yet.</p>{% endfor %}
+{% endblock %}

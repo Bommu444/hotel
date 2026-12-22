@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block b %}
+<h1>Invoice INV-{{'%05d'|format(b.id)}}</h1><div class=card>{{b.hotel}}, {{b.city}}<br>{{b.name}}, {{b.age}}, {{b.gender}}, {{t('Persons')}}: {{b.persons}}<br>{{b.cin}} to {{b.cout}}. {{b.status}}{% if b.room %}, room {{b.room}}{% endif %}
+<p>Room ₹{{bill.room}}<br>Services ₹{{bill.extra}}<br>GST (demo 18%) ₹{{bill.gst}}<br><b>Total ₹{{bill.total}}, due ₹{{bill.due}}</b></p>
+{% for x in txs %}<div>{{x.at}} UTC: ₹{{x.amount}} by {{x.method}}, {{x.status}}</div>{% endfor %}</div>
+{% set u='/booking/%s/'|format(b.id) %}
+{% if bill.due>0 and b.status!='Cancelled' %}<form method=post action="{{u}}pay"><input type=hidden name=csrf value="{{csrf()}}"><select name=method>{% for p in PAYS %}<option>{{p}}{% endfor %}</select> <button>{{t('Pay')}}</button> Demo only, no money moves.</form>{% endif %}
+<h2>Spa, gym and housekeeping</h2>{% for s in services %}<div>{{s.service}} on {{s.day}}, ₹{{s.price}}</div>{% endfor %}
+{% if b.status in ('Booked','Checked-in') %}<form method=post action="{{u}}service"><input type=hidden name=csrf value="{{csrf()}}"><select name=service>{% for s,p in SERVICES.items() %}<option value="{{s}}">{{s}} ₹{{p}}{% endfor %}</select> <input type=date name=day min="{{b.cin}}" max="{{b.cout}}" required> <button>Request service</button></form>{% endif %}
+{% if me.role=='admin' %}<form method=post action="{{u}}checkin"><input type=hidden name=csrf value="{{csrf()}}"><button>Check in guest</button></form><form method=post action="{{u}}checkout"><input type=hidden name=csrf value="{{csrf()}}"><button>Check out guest</button></form>{% endif %}
+{% if b.status=='Booked' %}<form method=post action="{{u}}cancel"><input type=hidden name=csrf value="{{csrf()}}"><button>Cancel booking</button></form>{% endif %}<p>Press Ctrl+P to print the invoice.</p>
+{% endblock %}
